@@ -5,477 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Personel Zaman Çizelgesi</title>
   <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --green: #16a34a;
-      --danger: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 18px;
-    }
-    .subtitle {
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    main {
-      padding: 16px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .page { display: none; }
-    .page.active { display: block; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04);
-    }
-    .person-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .person-row:last-child { border-bottom: 0; }
-    .person-name { font-weight: 600; }
-    .check {
-      width: 34px;
-      height: 34px;
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      color: transparent;
-      background: #fff;
-      cursor: pointer;
-    }
-    .check.active {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
-    .controls {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-      position: sticky;
-      bottom: 0;
-      padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
-      background: linear-gradient(transparent, var(--bg) 20%);
-    }
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .primary {
-      background: var(--primary);
-      color: #fff;
-      flex: 1;
-    }
-    .primary:active { background: var(--primary-dark); }
-    .secondary {
-      background: #e5e7eb;
-      color: var(--text);
-    }
-    .danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-    .input-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    label {
-      display: grid;
-      gap: 5px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    select, input {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 15px;
-      background: #fff;
-      color: var(--text);
-    }
-    .add-person {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .add-person input { flex: 1; }
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    table {
-      border-collapse: collapse;
-      width: max-content;
-      min-width: 100%;
-      font-size: 13px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px;
-      min-width: 92px;
-      vertical-align: top;
-      text-align: left;
-    }
-    th {
-      position: sticky;
-      top: 0;
-      background: #f9fafb;
-      z-index: 1;
-    }
-    td {
-      background: #fff;
-      white-space: pre-line;
-      line-height: 1.35;
-    }
-    .empty {
-      color: var(--muted);
-      text-align: center;
-      padding: 28px 8px;
-    }
-    .small {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    @media (min-width: 720px) {
-      .input-grid { grid-template-columns: repeat(6, 1fr); }
-    }
+    :root{--bg:#f6f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--primary:#2563eb;--green:#16a34a;--danger:#dc2626}
+    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--border);padding:14px 16px}
+    h1{margin:0;font-size:18px}.subtitle{margin-top:4px;color:var(--muted);font-size:13px}
+    main{padding:16px;max-width:900px;margin:0 auto}.page{display:none}.page.active{display:block}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .person-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+    .person-row:last-child{border-bottom:0}.person-name{font-weight:600}
+    .check{width:34px;height:34px;border:2px solid var(--border);border-radius:999px;display:grid;place-items:center;font-weight:700;color:transparent;background:#fff;cursor:pointer}
+    .check.active{background:var(--green);border-color:var(--green);color:#fff}
+    .controls{display:flex;gap:10px;margin-top:16px;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 20%)}
+    button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;cursor:pointer}
+    .primary{background:var(--primary);color:#fff;flex:1}.secondary{background:#e5e7eb;color:var(--text)}.danger{background:#fee2e2;color:var(--danger)}
+    .input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+    select,input{width:100%;border:1px solid var(--border);border-radius:10px;padding:11px;font-size:15px;background:#fff;color:var(--text)}
+    .add-person{display:flex;gap:8px;margin-bottom:12px}.add-person input{flex:1}.small{font-size:12px;color:var(--muted);margin-top:8px}
+    .timeline-list{display:grid;gap:10px}.time-row{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+    .time-label{font-weight:800;color:#111827;font-size:15px}.staff-list{display:flex;flex-wrap:wrap;gap:7px;min-height:24px}
+    .staff-chip{background:#eef2ff;color:#1e3a8a;border:1px solid #dbeafe;padding:6px 9px;border-radius:999px;font-size:14px;font-weight:600}
+    .no-staff{color:var(--muted);font-size:14px;padding-top:2px}
+    @media(min-width:720px){.input-grid{grid-template-columns:repeat(6,1fr)}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>Personel Zaman Çizelgesi</h1>
-    <div class="subtitle" id="stepTitle">1/3 - Bugün çalışanları seç</div>
-  </header>
-
-  <main>
-    <section id="page1" class="page active">
-      <div class="card">
-        <strong>Personel Listesi</strong>
-        <div class="small">Tiklediklerin bugün çalışan olarak ikinci sayfaya aktarılır.</div>
-      </div>
-
-      <div class="card">
-        <div class="add-person">
-          <input id="newPersonName" placeholder="Yeni personel adı" />
-          <button class="secondary" onclick="addPerson()">Ekle</button>
-        </div>
-        <div id="personList"></div>
-      </div>
-
-      <div class="controls">
-        <button class="danger" onclick="resetAll()">Sıfırla</button>
-        <button class="primary" onclick="goToTimePage()">Next</button>
-      </div>
-    </section>
-
-    <section id="page2" class="page">
-      <div class="card">
-        <strong>Saat ve mola girişi</strong>
-        <div class="small">Mola yapmayan personelde mola alanlarını boş bırakabilirsin.</div>
-      </div>
-
-      <div id="timeForms"></div>
-
-      <div class="controls">
-        <button class="secondary" onclick="showPage(1)">Geri</button>
-        <button class="primary" onclick="generateTimeline()">Next</button>
-      </div>
-    </section>
-
-    <section id="page3" class="page">
-      <div class="card">
-        <strong>Zaman Çizelgesi</strong>
-        <div class="small">Personel, işe giriş-çıkış aralığında ve mola dışında olduğu saatlerde listelenir.</div>
-      </div>
-
-      <div id="timeline"></div>
-
-      <div class="controls">
-        <button class="secondary" onclick="showPage(2)">Geri</button>
-        <button class="primary" onclick="showPage(1)">Başa Dön</button>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const START = "10:00";
-    const END = "22:00";
-
-    let people = JSON.parse(localStorage.getItem("people") || '["Ahmet","Mehmet","Ali","Ayşe"]');
-    let selected = JSON.parse(localStorage.getItem("selected") || "{}");
-    let shifts = JSON.parse(localStorage.getItem("shifts") || "{}");
-
-    function save() {
-      localStorage.setItem("people", JSON.stringify(people));
-      localStorage.setItem("selected", JSON.stringify(selected));
-      localStorage.setItem("shifts", JSON.stringify(shifts));
-    }
-
-    function timeToMin(t) {
-      if (!t) return null;
-      const [h, m] = t.split(":").map(Number);
-      return h * 60 + m;
-    }
-
-    function minToTime(min) {
-      const h = String(Math.floor(min / 60)).padStart(2, "0");
-      const m = String(min % 60).padStart(2, "0");
-      return `${h}:${m}`;
-    }
-
-    function timeOptions(includeBlank = true) {
-      const start = timeToMin(START);
-      const end = timeToMin(END);
-      let html = includeBlank ? '<option value="">Boş</option>' : "";
-      for (let m = start; m <= end; m += 30) {
-        const t = minToTime(m);
-        html += `<option value="${t}">${t}</option>`;
-      }
-      return html;
-    }
-
-    function renderPeople() {
-      const box = document.getElementById("personList");
-      box.innerHTML = "";
-
-      people.forEach((name, index) => {
-        const row = document.createElement("div");
-        row.className = "person-row";
-        row.innerHTML = `
-          <div>
-            <div class="person-name">${name}</div>
-            <div class="small">Personel</div>
-          </div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <button class="secondary" onclick="removePerson(${index})">Sil</button>
-            <button class="check ${selected[name] ? "active" : ""}" onclick="togglePerson('${escapeForJs(name)}')">✓</button>
-          </div>
-        `;
-        box.appendChild(row);
-      });
-    }
-
-    function escapeForJs(value) {
-      return value.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
-
-    function togglePerson(name) {
-      selected[name] = !selected[name];
-      save();
-      renderPeople();
-    }
-
-    function addPerson() {
-      const input = document.getElementById("newPersonName");
-      const name = input.value.trim();
-      if (!name) return;
-      if (!people.includes(name)) people.push(name);
-      input.value = "";
-      save();
-      renderPeople();
-    }
-
-    function removePerson(index) {
-      const name = people[index];
-      people.splice(index, 1);
-      delete selected[name];
-      delete shifts[name];
-      save();
-      renderPeople();
-    }
-
-    function selectedPeople() {
-      return people.filter(name => selected[name]);
-    }
-
-    function goToTimePage() {
-      const chosen = selectedPeople();
-      if (chosen.length === 0) {
-        alert("En az bir personel seçmelisin.");
-        return;
-      }
-      renderTimeForms();
-      showPage(2);
-    }
-
-    function renderTimeForms() {
-      const container = document.getElementById("timeForms");
-      container.innerHTML = "";
-
-      selectedPeople().forEach(name => {
-        const data = shifts[name] || {
-          start: "10:00",
-          end: "22:00",
-          break1Start: "",
-          break1End: "",
-          break2Start: "",
-          break2End: ""
-        };
-
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <strong>${name}</strong>
-          <div class="input-grid">
-            <label>İşe giriş
-              <select onchange="setShift('${escapeForJs(name)}','start',this.value)">${timeOptions(false)}</select>
-            </label>
-            <label>İşten çıkış
-              <select onchange="setShift('${escapeForJs(name)}','end',this.value)">${timeOptions(false)}</select>
-            </label>
-            <label>1. mola başlangıç
-              <select onchange="setShift('${escapeForJs(name)}','break1Start',this.value)">${timeOptions(true)}</select>
-            </label>
-            <label>1. mola bitiş
-              <select onchange="setShift('${escapeForJs(name)}','break1End',this.value)">${timeOptions(true)}</select>
-            </label>
-            <label>2. mola başlangıç
-              <select onchange="setShift('${escapeForJs(name)}','break2Start',this.value)">${timeOptions(true)}</select>
-            </label>
-            <label>2. mola bitiş
-              <select onchange="setShift('${escapeForJs(name)}','break2End',this.value)">${timeOptions(true)}</select>
-            </label>
-          </div>
-        `;
-        container.appendChild(card);
-
-        const selects = card.querySelectorAll("select");
-        selects[0].value = data.start;
-        selects[1].value = data.end;
-        selects[2].value = data.break1Start;
-        selects[3].value = data.break1End;
-        selects[4].value = data.break2Start;
-        selects[5].value = data.break2End;
-
-        shifts[name] = data;
-      });
-
-      save();
-    }
-
-    function setShift(name, field, value) {
-      if (!shifts[name]) shifts[name] = {};
-      shifts[name][field] = value;
-      save();
-    }
-
-    function isOnBreak(data, minute) {
-      const b1s = timeToMin(data.break1Start);
-      const b1e = timeToMin(data.break1End);
-      const b2s = timeToMin(data.break2Start);
-      const b2e = timeToMin(data.break2End);
-
-      const inB1 = b1s !== null && b1e !== null && minute >= b1s && minute < b1e;
-      const inB2 = b2s !== null && b2e !== null && minute >= b2s && minute < b2e;
-
-      return inB1 || inB2;
-    }
-
-    function generateTimeline() {
-      const chosen = selectedPeople();
-      const start = timeToMin(START);
-      const end = timeToMin(END);
-
-      let slots = [];
-      for (let m = start; m <= end; m += 30) {
-        slots.push(m);
-      }
-
-      let table = "<div class='table-wrap'><table><thead><tr>";
-      slots.forEach(m => table += `<th>${minToTime(m)}</th>`);
-      table += "</tr></thead><tbody>";
-
-      const columns = slots.map(m => {
-        return chosen.filter(name => {
-          const data = shifts[name] || {};
-          const s = timeToMin(data.start);
-          const e = timeToMin(data.end);
-          if (s === null || e === null) return false;
-          return m >= s && m < e && !isOnBreak(data, m);
-        });
-      });
-
-      const maxRows = Math.max(1, ...columns.map(col => col.length));
-
-      for (let r = 0; r < maxRows; r++) {
-        table += "<tr>";
-        columns.forEach(col => {
-          table += `<td>${col[r] || ""}</td>`;
-        });
-        table += "</tr>";
-      }
-
-      table += "</tbody></table></div>";
-      document.getElementById("timeline").innerHTML = table;
-      showPage(3);
-    }
-
-    function showPage(n) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(`page${n}`).classList.add("active");
-
-      const titles = {
-        1: "1/3 - Bugün çalışanları seç",
-        2: "2/3 - Saat ve mola bilgilerini gir",
-        3: "3/3 - Zaman çizelgesi"
-      };
-      document.getElementById("stepTitle").textContent = titles[n];
-      window.scrollTo(0, 0);
-    }
-
-    function resetAll() {
-      if (!confirm("Tüm seçimler ve kayıtlar silinsin mi?")) return;
-      selected = {};
-      shifts = {};
-      save();
-      renderPeople();
-    }
-
-    renderPeople();
-  </script>
+<header><h1>Personel Zaman Çizelgesi</h1><div class="subtitle" id="stepTitle">1/3 - Bugün çalışanları seç</div></header>
+<main>
+<section id="page1" class="page active">
+  <div class="card"><strong>Personel Listesi</strong><div class="small">Tiklediklerin bugün çalışan olarak ikinci sayfaya aktarılır.</div></div>
+  <div class="card"><div class="add-person"><input id="newPersonName" placeholder="Yeni personel adı" /><button class="secondary" onclick="addPerson()">Ekle</button></div><div id="personList"></div></div>
+  <div class="controls"><button class="danger" onclick="resetAll()">Sıfırla</button><button class="primary" onclick="goToTimePage()">Next</button></div>
+</section>
+<section id="page2" class="page">
+  <div class="card"><strong>Saat ve mola girişi</strong><div class="small">Mola yapmayan personelde mola alanlarını boş bırakabilirsin.</div></div>
+  <div id="timeForms"></div>
+  <div class="controls"><button class="secondary" onclick="showPage(1)">Geri</button><button class="primary" onclick="generateTimeline()">Next</button></div>
+</section>
+<section id="page3" class="page">
+  <div class="card"><strong>Zaman Çizelgesi</strong><div class="small">Saatler dikey listelenir. Aynı saatte çalışan personeller sağda görünür.</div></div>
+  <div id="timeline"></div>
+  <div class="controls"><button class="secondary" onclick="showPage(2)">Geri</button><button class="primary" onclick="showPage(1)">Başa Dön</button></div>
+</section>
+</main>
+<script>
+const START="10:00", END="22:00";
+let people=JSON.parse(localStorage.getItem("people")||'["Ahmet","Mehmet","Ali","Ayşe"]');
+let selected=JSON.parse(localStorage.getItem("selected")||"{}");
+let shifts=JSON.parse(localStorage.getItem("shifts")||"{}");
+function save(){localStorage.setItem("people",JSON.stringify(people));localStorage.setItem("selected",JSON.stringify(selected));localStorage.setItem("shifts",JSON.stringify(shifts))}
+function timeToMin(t){if(!t)return null;const[h,m]=t.split(":").map(Number);return h*60+m}
+function minToTime(min){const h=String(Math.floor(min/60)).padStart(2,"0");const m=String(min%60).padStart(2,"0");return `${h}:${m}`}
+function timeOptions(blank=true){let html=blank?'<option value="">Boş</option>':"";for(let m=timeToMin(START);m<=timeToMin(END);m+=30){const t=minToTime(m);html+=`<option value="${t}">${t}</option>`}return html}
+function esc(v){return v.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function renderPeople(){const box=document.getElementById("personList");box.innerHTML="";people.forEach((name,index)=>{const row=document.createElement("div");row.className="person-row";row.innerHTML=`<div><div class="person-name">${name}</div><div class="small">Personel</div></div><div style="display:flex;gap:8px;align-items:center;"><button class="secondary" onclick="removePerson(${index})">Sil</button><button class="check ${selected[name]?"active":""}" onclick="togglePerson('${esc(name)}')">✓</button></div>`;box.appendChild(row)})}
+function togglePerson(name){selected[name]=!selected[name];save();renderPeople()}
+function addPerson(){const input=document.getElementById("newPersonName");const name=input.value.trim();if(!name)return;if(!people.includes(name))people.push(name);input.value="";save();renderPeople()}
+function removePerson(index){const name=people[index];people.splice(index,1);delete selected[name];delete shifts[name];save();renderPeople()}
+function selectedPeople(){return people.filter(name=>selected[name])}
+function goToTimePage(){if(selectedPeople().length===0){alert("En az bir personel seçmelisin.");return}renderTimeForms();showPage(2)}
+function renderTimeForms(){const container=document.getElementById("timeForms");container.innerHTML="";selectedPeople().forEach(name=>{const data=shifts[name]||{start:"10:00",end:"22:00",break1Start:"",break1End:"",break2Start:"",break2End:""};const card=document.createElement("div");card.className="card";card.innerHTML=`<strong>${name}</strong><div class="input-grid"><label>İşe giriş<select onchange="setShift('${esc(name)}','start',this.value)">${timeOptions(false)}</select></label><label>İşten çıkış<select onchange="setShift('${esc(name)}','end',this.value)">${timeOptions(false)}</select></label><label>1. mola başlangıç<select onchange="setShift('${esc(name)}','break1Start',this.value)">${timeOptions(true)}</select></label><label>1. mola bitiş<select onchange="setShift('${esc(name)}','break1End',this.value)">${timeOptions(true)}</select></label><label>2. mola başlangıç<select onchange="setShift('${esc(name)}','break2Start',this.value)">${timeOptions(true)}</select></label><label>2. mola bitiş<select onchange="setShift('${esc(name)}','break2End',this.value)">${timeOptions(true)}</select></label></div>`;container.appendChild(card);const s=card.querySelectorAll("select");s[0].value=data.start;s[1].value=data.end;s[2].value=data.break1Start;s[3].value=data.break1End;s[4].value=data.break2Start;s[5].value=data.break2End;shifts[name]=data});save()}
+function setShift(name,field,value){if(!shifts[name])shifts[name]={};shifts[name][field]=value;save()}
+function isOnBreak(data,minute){const b1s=timeToMin(data.break1Start),b1e=timeToMin(data.break1End),b2s=timeToMin(data.break2Start),b2e=timeToMin(data.break2End);return (b1s!==null&&b1e!==null&&minute>=b1s&&minute<b1e)||(b2s!==null&&b2e!==null&&minute>=b2s&&minute<b2e)}
+function generateTimeline(){const chosen=selectedPeople();let html="<div class='timeline-list'>";for(let m=timeToMin(START);m<=timeToMin(END);m+=30){const working=chosen.filter(name=>{const data=shifts[name]||{};const s=timeToMin(data.start),e=timeToMin(data.end);return s!==null&&e!==null&&m>=s&&m<e&&!isOnBreak(data,m)});html+=`<div class="time-row"><div class="time-label">${minToTime(m)}</div><div class="staff-list">${working.length?working.map(name=>`<span class="staff-chip">${name}</span>`).join(""):`<span class="no-staff">Çalışan yok</span>`}</div></div>`}html+="</div>";document.getElementById("timeline").innerHTML=html;showPage(3)}
+function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(`page${n}`).classList.add("active");document.getElementById("stepTitle").textContent={1:"1/3 - Bugün çalışanları seç",2:"2/3 - Saat ve mola bilgilerini gir",3:"3/3 - Zaman çizelgesi"}[n];window.scrollTo(0,0)}
+function resetAll(){if(!confirm("Tüm seçimler ve kayıtlar silinsin mi?"))return;selected={};shifts={};save();renderPeople()}
+renderPeople();
+</script>
 </body>
 </html>
