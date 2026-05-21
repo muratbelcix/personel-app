@@ -33,17 +33,17 @@
 <header><h1>Personel Zaman Çizelgesi</h1><div class="subtitle" id="stepTitle">1/3 - Bugün çalışanları seç</div></header>
 <main>
 <section id="page1" class="page active">
-  <div class="card"><strong>Personel Listesi</strong><div class="small">Tiklediklerin bugün çalışan olarak ikinci sayfaya aktarılır.</div></div>
+  <div class="card"><strong>Personel Listesi</strong><div class="small">Personel seçimi yapın.</div></div>
   <div class="card"><div class="add-person"><input id="newPersonName" placeholder="Yeni personel adı" /><button class="secondary" onclick="addPerson()">Ekle</button></div><div id="personList"></div></div>
   <div class="controls"><button class="danger" onclick="resetAll()">Sıfırla</button><button class="primary" onclick="goToTimePage()">Next</button></div>
 </section>
 <section id="page2" class="page">
-  <div class="card"><strong>Saat ve mola girişi</strong><div class="small">Mola yapmayan personelde mola alanlarını boş bırakabilirsin.</div></div>
+  <div class="card"><strong>Saat ve mola girişi</strong><div class="small">Mola yapmayan personelde mola alanlarını boş bırakın.</div></div>
   <div id="timeForms"></div>
   <div class="controls"><button class="secondary" onclick="showPage(1)">Geri</button><button class="primary" onclick="generateTimeline()">Next</button></div>
 </section>
 <section id="page3" class="page">
-  <div class="card"><strong>Zaman Çizelgesi</strong><div class="small">Saatler dikey listelenir. Aynı saatte çalışan personeller sağda görünür.</div></div>
+  <div class="card"><strong>Zaman Çizelgesi</strong><div class="small">Chart hazırlamanızda kolaylıklar dilerim</div></div>
   <div id="timeline"></div>
   <div class="controls"><button class="secondary" onclick="showPage(2)">Geri</button><button class="primary" onclick="showPage(1)">Başa Dön</button></div>
 </section>
