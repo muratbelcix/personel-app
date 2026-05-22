@@ -1,77 +1,750 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Personel Zaman Çizelgesi</title>
-<style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--primary:#2563eb;--green:#16a34a;--danger:#dc2626;--blue-bg:#eef2ff;--blue-text:#1e3a8a;--blue-border:#dbeafe;--yellow-bg:#fef3c7;--yellow-text:#92400e;--yellow-border:#fde68a}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--border);padding:14px 16px}
-h1{margin:0;font-size:18px}.subtitle{margin-top:4px;color:var(--muted);font-size:13px}
-main{padding:16px;max-width:920px;margin:0 auto}.page{display:none}.page.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.small{font-size:12px;color:var(--muted);margin-top:8px}
-.day-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:12px}.day-tab{white-space:nowrap;background:#e5e7eb;color:#374151;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800}.day-tab.active{background:var(--primary);color:#fff}
-.person-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.person-row:last-child{border-bottom:0}.person-name{font-weight:700}
-.check{width:34px;height:34px;border:2px solid var(--border);border-radius:999px;display:grid;place-items:center;font-weight:800;color:transparent;background:#fff}.check.active{background:var(--green);border-color:var(--green);color:#fff}
-.controls{display:flex;gap:10px;margin-top:16px;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 20%)}
-button{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:15px}.primary{background:var(--primary);color:#fff;flex:1}.secondary{background:#e5e7eb;color:var(--text)}.danger{background:#fee2e2;color:var(--danger)}
-.add-person{display:flex;gap:8px;margin-bottom:12px}.add-person input{flex:1}
-select,input{width:100%;border:1px solid var(--border);border-radius:10px;padding:11px;font-size:15px;background:#fff;color:var(--text)}
-label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.timeline-list{display:grid;gap:10px}.time-row{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}.time-label{font-weight:900;color:#111827;font-size:15px}
-.staff-list{display:flex;flex-wrap:wrap;gap:7px;min-height:24px}.staff-chip{border:1px solid var(--blue-border);background:var(--blue-bg);color:var(--blue-text);padding:6px 9px;border-radius:999px;font-size:14px;font-weight:800}.staff-chip.half{border-color:var(--yellow-border);background:var(--yellow-bg);color:var(--yellow-text)}.no-staff{color:var(--muted);font-size:14px;padding-top:2px}
-.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:12px;font-weight:800;padding:6px 9px;border-radius:999px}
-@media(min-width:720px){.input-grid{grid-template-columns:repeat(6,1fr)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Personel Zaman Çizelgesi</title>
+  <style>
+    :root {
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --primary:#2563eb;
+      --primaryDark:#1d4ed8;
+      --green:#16a34a;
+      --danger:#dc2626;
+      --blueBg:#eef2ff;
+      --blueText:#1e3a8a;
+      --blueBorder:#dbeafe;
+      --yellowBg:#fef3c7;
+      --yellowText:#92400e;
+      --yellowBorder:#fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      padding: 16px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      margin-top: 12px;
+    }
+
+    .day-tab {
+      white-space: nowrap;
+      background: #e5e7eb;
+      color: #374151;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 0;
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .person-row:last-child {
+      border-bottom: 0;
+    }
+
+    .person-name {
+      font-weight: 700;
+    }
+
+    .check {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: transparent;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .check.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      position: sticky;
+      bottom: 0;
+      padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, var(--bg) 20%);
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+
+    .primary:active {
+      background: var(--primaryDark);
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .add-person {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .add-person input {
+      flex: 1;
+    }
+
+    select,
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      align-items: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .time-label {
+      font-weight: 900;
+      color: #111827;
+      font-size: 15px;
+    }
+
+    .staff-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 24px;
+    }
+
+    .staff-chip {
+      border: 1px solid var(--blueBorder);
+      background: var(--blueBg);
+      color: var(--blueText);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .staff-chip.half {
+      border-color: var(--yellowBorder);
+      background: var(--yellowBg);
+      color: var(--yellowText);
+    }
+
+    .no-staff {
+      color: var(--muted);
+      font-size: 14px;
+      padding-top: 2px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .legend span {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 999px;
+    }
+
+    @media (min-width: 720px) {
+      .input-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><h1>Personel Zaman Çizelgesi</h1><div class="subtitle" id="stepTitle">1/3 - Gün seç ve çalışanları belirle</div></header>
-<main>
-<section id="page1" class="page active">
-<div class="card"><strong>Personel Seçimi</strong><div class="small">Önce günü seç, sonra o gün çalışacak personelleri tikle.</div><div class="day-tabs" id="dayTabs1"></div></div>
-<div class="card"><div class="add-person"><input id="newPersonName" placeholder="Yeni personel adı"><button class="secondary" onclick="addPerson()">Ekle</button></div><div id="personList"></div></div>
-<div class="controls"><button class="danger" onclick="resetCurrentDay()">Bu Günü Sıfırla</button><button class="primary" onclick="goToTimePage()">Next</button></div>
-</section>
-<section id="page2" class="page">
-<div class="card"><strong>Saat ve Mola Girişi</strong><div class="small">Günü seçtiğinde sadece o gün çalışanlar listelenir.</div><div class="day-tabs" id="dayTabs2"></div></div>
-<div id="timeForms"></div>
-<div class="controls"><button class="secondary" onclick="showPage(1)">Geri</button><button class="primary" onclick="generateTimeline()">Next</button></div>
-</section>
-<section id="page3" class="page">
-<div class="card"><strong>Zaman Çizelgesi</strong><div class="small">Mavi: tam saat bloğunda çalışan. Sarı: o saat içinde sadece yarım saat çalışan.</div><div class="day-tabs" id="dayTabs3"></div><div class="legend"><span class="staff-chip">Tam</span><span class="staff-chip half">Yarım</span></div></div>
-<div id="timeline"></div>
-<div class="controls"><button class="secondary" onclick="showPage(2)">Geri</button><button class="primary" onclick="showPage(1)">Başa Dön</button></div>
-</section>
-</main>
-<script>
-const START="10:00",END="22:00",DAYS=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
-let people=JSON.parse(localStorage.getItem("people")||'["Ahmet","Mehmet","Ali","Ayşe"]'),currentDay=localStorage.getItem("currentDay")||DAYS[0],selectedByDay=JSON.parse(localStorage.getItem("selectedByDay")||"{}"),shiftsByDay=JSON.parse(localStorage.getItem("shiftsByDay")||"{}");
-function sortPeople(a){return a.sort((x,y)=>x.localeCompare(y,"tr",{sensitivity:"base"}))}
-people=sortPeople(people);DAYS.forEach(d=>{if(!selectedByDay[d])selectedByDay[d]={};if(!shiftsByDay[d])shiftsByDay[d]={}});
-function save(){localStorage.setItem("people",JSON.stringify(sortPeople(people)));localStorage.setItem("currentDay",currentDay);localStorage.setItem("selectedByDay",JSON.stringify(selectedByDay));localStorage.setItem("shiftsByDay",JSON.stringify(shiftsByDay))}
-function timeToMin(t){if(!t)return null;let [h,m]=t.split(":").map(Number);return h*60+m}
-function minToTime(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
-function timeOptions(blank=true){let h=blank?'<option value="">Boş</option>':"";for(let m=timeToMin(START);m<=timeToMin(END);m+=30){let t=minToTime(m);h+=`<option value="${t}">${t}</option>`}return h}
-function esc(v){return v.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
-function selectedPeople(d=currentDay){return people.filter(n=>selectedByDay[d]&&selectedByDay[d][n])}
-function renderDayTabs(){[1,2,3].forEach(p=>{let box=document.getElementById("dayTabs"+p);if(!box)return;box.innerHTML="";DAYS.forEach(d=>{let b=document.createElement("button");b.className="day-tab"+(d===currentDay?" active":"");b.textContent=d;b.onclick=()=>setDay(d,p);box.appendChild(b)})})}
-function setDay(d,p){currentDay=d;save();renderDayTabs();renderPeople();if(p===2)renderTimeForms();if(p===3)generateTimeline(false)}
-function renderPeople(){people=sortPeople(people);let box=document.getElementById("personList");box.innerHTML="";people.forEach((name,i)=>{let row=document.createElement("div");row.className="person-row";row.innerHTML=`<div><div class="person-name">${name}</div><div class="small">${currentDay}</div></div><div style="display:flex;gap:8px;align-items:center;"><button class="secondary" onclick="removePerson(${i})">Sil</button><button class="check ${selectedByDay[currentDay][name]?"active":""}" onclick="togglePerson('${esc(name)}')">✓</button></div>`;box.appendChild(row)})}
-function togglePerson(name){selectedByDay[currentDay][name]=!selectedByDay[currentDay][name];if(!selectedByDay[currentDay][name])delete shiftsByDay[currentDay][name];save();renderPeople()}
-function addPerson(){let input=document.getElementById("newPersonName"),name=input.value.trim();if(!name)return;if(!people.some(p=>p.toLocaleLowerCase("tr")===name.toLocaleLowerCase("tr")))people.push(name);people=sortPeople(people);input.value="";save();renderPeople()}
-function removePerson(i){let name=people[i];if(!confirm(name+" silinsin mi?"))return;people.splice(i,1);DAYS.forEach(d=>{delete selectedByDay[d][name];delete shiftsByDay[d][name]});save();renderPeople()}
-function goToTimePage(){if(selectedPeople().length===0){alert(currentDay+" için en az bir personel seçmelisin.");return}renderTimeForms();showPage(2)}
-function defaultShift(){return{start:"10:00",end:"22:00",break1Start:"",break1End:"",break2Start:"",break2End:""}}
-function renderTimeForms(){let c=document.getElementById("timeForms");c.innerHTML="";let chosen=selectedPeople();if(!chosen.length){c.innerHTML=`<div class="card"><strong>${currentDay}</strong><div class="small">Bu gün için seçili personel yok.</div></div>`;return}chosen.forEach(name=>{let d=shiftsByDay[currentDay][name]||defaultShift();shiftsByDay[currentDay][name]=d;let card=document.createElement("div");card.className="card";card.innerHTML=`<strong>${name}</strong><div class="input-grid"><label>İşe giriş<select onchange="setShift('${esc(name)}','start',this.value)">${timeOptions(false)}</select></label><label>İşten çıkış<select onchange="setShift('${esc(name)}','end',this.value)">${timeOptions(false)}</select></label><label>1. mola başlangıç<select onchange="setShift('${esc(name)}','break1Start',this.value)">${timeOptions(true)}</select></label><label>1. mola bitiş<select onchange="setShift('${esc(name)}','break1End',this.value)">${timeOptions(true)}</select></label><label>2. mola başlangıç<select onchange="setShift('${esc(name)}','break2Start',this.value)">${timeOptions(true)}</select></label><label>2. mola bitiş<select onchange="setShift('${esc(name)}','break2End',this.value)">${timeOptions(true)}</select></label></div>`;c.appendChild(card);let s=card.querySelectorAll("select");s[0].value=d.start;s[1].value=d.end;s[2].value=d.break1Start;s[3].value=d.break1End;s[4].value=d.break2Start;s[5].value=d.break2End});save()}
-function setShift(name,field,value){if(!shiftsByDay[currentDay][name])shiftsByDay[currentDay][name]=defaultShift();shiftsByDay[currentDay][name][field]=value;save()}
-function isOnBreak(d,m){let b1s=timeToMin(d.break1Start),b1e=timeToMin(d.break1End),b2s=timeToMin(d.break2Start),b2e=timeToMin(d.break2End);return(b1s!==null&&b1e!==null&&m>=b1s&&m<b1e)||(b2s!==null&&b2e!==null&&m>=b2s&&m<b2e)}
-function isWorkingAt(d,m){let s=timeToMin(d.start),e=timeToMin(d.end);return s!==null&&e!==null&&m>=s&&m<e&&!isOnBreak(d,m)}
-function isHalfInHour(name,m){let d=shiftsByDay[currentDay][name]||defaultShift(),other=m%60===0?m+30:m-30;return !isWorkingAt(d,other)}
-function generateTimeline(changePage=true){let chosen=selectedPeople(),html="<div class='timeline-list'>";for(let m=timeToMin(START);m<=timeToMin(END);m+=30){let working=chosen.filter(n=>isWorkingAt(shiftsByDay[currentDay][n]||defaultShift(),m));html+=`<div class="time-row"><div class="time-label">${minToTime(m)}</div><div class="staff-list">`;html+=working.length?working.map(n=>`<span class="staff-chip ${isHalfInHour(n,m)?"half":""}">${n}</span>`).join(""):`<span class="no-staff">Çalışan yok</span>`;html+="</div></div>"}html+="</div>";document.getElementById("timeline").innerHTML=html;if(changePage)showPage(3)}
-function resetCurrentDay(){if(!confirm(currentDay+" kayıtları sıfırlansın mı?"))return;selectedByDay[currentDay]={};shiftsByDay[currentDay]={};save();renderPeople()}
-function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page"+n).classList.add("active");document.getElementById("stepTitle").textContent={1:"1/3 - Gün seç ve çalışanları belirle",2:"2/3 - Saat ve mola bilgilerini gir",3:"3/3 - Zaman çizelgesi"}[n];renderDayTabs();if(n===1)renderPeople();if(n===2)renderTimeForms();if(n===3)generateTimeline(false);window.scrollTo(0,0)}
-save();renderDayTabs();renderPeople();
-</script>
+  <header>
+    <h1>Personel Zaman Çizelgesi</h1>
+    <div class="subtitle" id="stepTitle">1/3 - Gün seç ve çalışanları belirle</div>
+  </header>
+
+  <main>
+    <section id="page1" class="page active">
+      <div class="card">
+        <strong>Personel Seçimi</strong>
+        <div class="small">Önce günü seç, sonra o gün çalışacak personelleri tikle.</div>
+        <div class="day-tabs" id="dayTabs1"></div>
+      </div>
+
+      <div class="card">
+        <div class="add-person">
+          <input id="newPersonName" placeholder="Yeni personel adı">
+          <button class="secondary" onclick="addPerson()">Ekle</button>
+        </div>
+        <div id="personList"></div>
+      </div>
+
+      <div class="controls">
+        <button class="danger" onclick="resetCurrentDay()">Bu Günü Sıfırla</button>
+        <button class="primary" onclick="goToTimePage()">Next</button>
+      </div>
+    </section>
+
+    <section id="page2" class="page">
+      <div class="card">
+        <strong>Saat ve Mola Girişi</strong>
+        <div class="small">Günü seçtiğinde sadece o gün çalışanlar listelenir.</div>
+        <div class="day-tabs" id="dayTabs2"></div>
+      </div>
+
+      <div id="timeForms"></div>
+
+      <div class="controls">
+        <button class="secondary" onclick="showPage(1)">Geri</button>
+        <button class="primary" onclick="generateTimeline()">Next</button>
+      </div>
+    </section>
+
+    <section id="page3" class="page">
+      <div class="card">
+        <strong>Zaman Çizelgesi</strong>
+        <div class="small">Mavi: tam saat bloğunda çalışan. Sarı: o saat içinde sadece yarım saat çalışan.</div>
+        <div class="day-tabs" id="dayTabs3"></div>
+        <div class="legend">
+          <span class="staff-chip">Tam</span>
+          <span class="staff-chip half">Yarım</span>
+        </div>
+      </div>
+
+      <div id="timeline"></div>
+
+      <div class="controls">
+        <button class="secondary" onclick="showPage(2)">Geri</button>
+        <button class="primary" onclick="showPage(1)">Başa Dön</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const START = "10:00";
+    const END = "22:00";
+
+    const DAYS = [
+      "Pazartesi",
+      "Salı",
+      "Çarşamba",
+      "Perşembe",
+      "Cuma",
+      "Cumartesi",
+      "Pazar"
+    ];
+
+    let people = JSON.parse(localStorage.getItem("people") || '["Ahmet","Mehmet","Ali","Ayşe"]');
+    let currentDay = localStorage.getItem("currentDay") || DAYS[0];
+    let selectedByDay = JSON.parse(localStorage.getItem("selectedByDay") || "{}");
+    let shiftsByDay = JSON.parse(localStorage.getItem("shiftsByDay") || "{}");
+
+    function sortPeople(list) {
+      return list.sort(function(a, b) {
+        return a.localeCompare(b, "tr", { sensitivity: "base" });
+      });
+    }
+
+    people = sortPeople(people);
+
+    DAYS.forEach(function(day) {
+      if (!selectedByDay[day]) {
+        selectedByDay[day] = {};
+      }
+
+      if (!shiftsByDay[day]) {
+        shiftsByDay[day] = {};
+      }
+    });
+
+    function save() {
+      localStorage.setItem("people", JSON.stringify(sortPeople(people)));
+      localStorage.setItem("currentDay", currentDay);
+      localStorage.setItem("selectedByDay", JSON.stringify(selectedByDay));
+      localStorage.setItem("shiftsByDay", JSON.stringify(shiftsByDay));
+    }
+
+    function timeToMin(timeText) {
+      if (!timeText) {
+        return null;
+      }
+
+      const parts = timeText.split(":").map(Number);
+      return parts[0] * 60 + parts[1];
+    }
+
+    function minToTime(minutes) {
+      const hour = String(Math.floor(minutes / 60)).padStart(2, "0");
+      const minute = String(minutes % 60).padStart(2, "0");
+      return hour + ":" + minute;
+    }
+
+    function timeOptions(includeBlank) {
+      let html = includeBlank ? '<option value="">Boş</option>' : "";
+
+      for (let minute = timeToMin(START); minute <= timeToMin(END); minute += 30) {
+        const time = minToTime(minute);
+        html += '<option value="' + time + '">' + time + "</option>";
+      }
+
+      return html;
+    }
+
+    function escapeForJs(value) {
+      return value.replace(/\/g, "\\").replace(/'/g, "\'");
+    }
+
+    function selectedPeople(day) {
+      const targetDay = day || currentDay;
+
+      return people.filter(function(name) {
+        return selectedByDay[targetDay] && selectedByDay[targetDay][name];
+      });
+    }
+
+    function renderDayTabs() {
+      [1, 2, 3].forEach(function(pageNumber) {
+        const box = document.getElementById("dayTabs" + pageNumber);
+
+        if (!box) {
+          return;
+        }
+
+        box.innerHTML = "";
+
+        DAYS.forEach(function(day) {
+          const button = document.createElement("button");
+          button.className = "day-tab" + (day === currentDay ? " active" : "");
+          button.textContent = day;
+
+          button.onclick = function() {
+            setDay(day, pageNumber);
+          };
+
+          box.appendChild(button);
+        });
+      });
+    }
+
+    function setDay(day, pageNumber) {
+      currentDay = day;
+      save();
+      renderDayTabs();
+      renderPeople();
+
+      if (pageNumber === 2) {
+        renderTimeForms();
+      }
+
+      if (pageNumber === 3) {
+        generateTimeline(false);
+      }
+    }
+
+    function renderPeople() {
+      people = sortPeople(people);
+
+      const box = document.getElementById("personList");
+      box.innerHTML = "";
+
+      people.forEach(function(name, index) {
+        const checked = selectedByDay[currentDay] && selectedByDay[currentDay][name];
+
+        const row = document.createElement("div");
+        row.className = "person-row";
+
+        row.innerHTML =
+          '<div>' +
+            '<div class="person-name">' + name + '</div>' +
+            '<div class="small">' + currentDay + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            '<button class="secondary" onclick="removePerson(' + index + ')">Sil</button>' +
+            '<button class="check ' + (checked ? "active" : "") + '" onclick="togglePerson(\'' + escapeForJs(name) + '\')">✓</button>' +
+          '</div>';
+
+        box.appendChild(row);
+      });
+    }
+
+    function togglePerson(name) {
+      selectedByDay[currentDay][name] = !selectedByDay[currentDay][name];
+
+      if (!selectedByDay[currentDay][name]) {
+        delete shiftsByDay[currentDay][name];
+      }
+
+      save();
+      renderPeople();
+    }
+
+    function addPerson() {
+      const input = document.getElementById("newPersonName");
+      const name = input.value.trim();
+
+      if (!name) {
+        return;
+      }
+
+      const alreadyExists = people.some(function(person) {
+        return person.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr");
+      });
+
+      if (!alreadyExists) {
+        people.push(name);
+      }
+
+      people = sortPeople(people);
+      input.value = "";
+      save();
+      renderPeople();
+    }
+
+    function removePerson(index) {
+      const name = people[index];
+
+      if (!confirm(name + " silinsin mi?")) {
+        return;
+      }
+
+      people.splice(index, 1);
+
+      DAYS.forEach(function(day) {
+        delete selectedByDay[day][name];
+        delete shiftsByDay[day][name];
+      });
+
+      save();
+      renderPeople();
+    }
+
+    function goToTimePage() {
+      if (selectedPeople().length === 0) {
+        alert(currentDay + " için en az bir personel seçmelisin.");
+        return;
+      }
+
+      renderTimeForms();
+      showPage(2);
+    }
+
+    function defaultShift() {
+      return {
+        start: "10:00",
+        end: "22:00",
+        break1Start: "",
+        break1End: "",
+        break2Start: "",
+        break2End: ""
+      };
+    }
+
+    function renderTimeForms() {
+      const container = document.getElementById("timeForms");
+      container.innerHTML = "";
+
+      const chosen = selectedPeople();
+
+      if (chosen.length === 0) {
+        container.innerHTML =
+          '<div class="card">' +
+            '<strong>' + currentDay + '</strong>' +
+            '<div class="small">Bu gün için seçili personel yok.</div>' +
+          '</div>';
+        return;
+      }
+
+      chosen.forEach(function(name) {
+        const data = shiftsByDay[currentDay][name] || defaultShift();
+        shiftsByDay[currentDay][name] = data;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML =
+          '<strong>' + name + '</strong>' +
+          '<div class="input-grid">' +
+            '<label>İşe giriş<select onchange="setShift(\'' + escapeForJs(name) + '\',\'start\',this.value)">' + timeOptions(false) + '</select></label>' +
+            '<label>İşten çıkış<select onchange="setShift(\'' + escapeForJs(name) + '\',\'end\',this.value)">' + timeOptions(false) + '</select></label>' +
+            '<label>1. mola başlangıç<select onchange="setShift(\'' + escapeForJs(name) + '\',\'break1Start\',this.value)">' + timeOptions(true) + '</select></label>' +
+            '<label>1. mola bitiş<select onchange="setShift(\'' + escapeForJs(name) + '\',\'break1End\',this.value)">' + timeOptions(true) + '</select></label>' +
+            '<label>2. mola başlangıç<select onchange="setShift(\'' + escapeForJs(name) + '\',\'break2Start\',this.value)">' + timeOptions(true) + '</select></label>' +
+            '<label>2. mola bitiş<select onchange="setShift(\'' + escapeForJs(name) + '\',\'break2End\',this.value)">' + timeOptions(true) + '</select></label>' +
+          '</div>';
+
+        container.appendChild(card);
+
+        const selects = card.querySelectorAll("select");
+        selects[0].value = data.start;
+        selects[1].value = data.end;
+        selects[2].value = data.break1Start;
+        selects[3].value = data.break1End;
+        selects[4].value = data.break2Start;
+        selects[5].value = data.break2End;
+      });
+
+      save();
+    }
+
+    function setShift(name, field, value) {
+      if (!shiftsByDay[currentDay][name]) {
+        shiftsByDay[currentDay][name] = defaultShift();
+      }
+
+      shiftsByDay[currentDay][name][field] = value;
+      save();
+    }
+
+    function isOnBreak(data, minute) {
+      const b1s = timeToMin(data.break1Start);
+      const b1e = timeToMin(data.break1End);
+      const b2s = timeToMin(data.break2Start);
+      const b2e = timeToMin(data.break2End);
+
+      const inBreak1 = b1s !== null && b1e !== null && minute >= b1s && minute < b1e;
+      const inBreak2 = b2s !== null && b2e !== null && minute >= b2s && minute < b2e;
+
+      return inBreak1 || inBreak2;
+    }
+
+    function isWorkingAt(data, minute) {
+      const start = timeToMin(data.start);
+      const end = timeToMin(data.end);
+
+      if (start === null || end === null) {
+        return false;
+      }
+
+      return minute >= start && minute < end && !isOnBreak(data, minute);
+    }
+
+    function isHalfInHour(name, minute) {
+      const data = shiftsByDay[currentDay][name] || defaultShift();
+      const otherHalf = minute % 60 === 0 ? minute + 30 : minute - 30;
+
+      return !isWorkingAt(data, otherHalf);
+    }
+
+    function generateTimeline(changePage) {
+      const shouldChangePage = changePage !== false;
+      const chosen = selectedPeople();
+
+      let html = '<div class="timeline-list">';
+
+      for (let minute = timeToMin(START); minute <= timeToMin(END); minute += 30) {
+        const working = chosen.filter(function(name) {
+          const data = shiftsByDay[currentDay][name] || defaultShift();
+          return isWorkingAt(data, minute);
+        });
+
+        html +=
+          '<div class="time-row">' +
+            '<div class="time-label">' + minToTime(minute) + '</div>' +
+            '<div class="staff-list">';
+
+        if (working.length > 0) {
+          working.forEach(function(name) {
+            const halfClass = isHalfInHour(name, minute) ? " half" : "";
+            html += '<span class="staff-chip' + halfClass + '">' + name + '</span>';
+          });
+        } else {
+          html += '<span class="no-staff">Çalışan yok</span>';
+        }
+
+        html +=
+            '</div>' +
+          '</div>';
+      }
+
+      html += '</div>';
+
+      document.getElementById("timeline").innerHTML = html;
+
+      if (shouldChangePage) {
+        showPage(3);
+      }
+    }
+
+    function resetCurrentDay() {
+      if (!confirm(currentDay + " kayıtları sıfırlansın mı?")) {
+        return;
+      }
+
+      selectedByDay[currentDay] = {};
+      shiftsByDay[currentDay] = {};
+
+      save();
+      renderPeople();
+    }
+
+    function showPage(pageNumber) {
+      document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+      });
+
+      document.getElementById("page" + pageNumber).classList.add("active");
+
+      const titles = {
+        1: "1/3 - Gün seç ve çalışanları belirle",
+        2: "2/3 - Saat ve mola bilgilerini gir",
+        3: "3/3 - Zaman çizelgesi"
+      };
+
+      document.getElementById("stepTitle").textContent = titles[pageNumber];
+
+      renderDayTabs();
+
+      if (pageNumber === 1) {
+        renderPeople();
+      }
+
+      if (pageNumber === 2) {
+        renderTimeForms();
+      }
+
+      if (pageNumber === 3) {
+        generateTimeline(false);
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    save();
+    renderDayTabs();
+    renderPeople();
+  </script>
 </body>
 </html>
